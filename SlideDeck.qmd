@@ -8,12 +8,6 @@ institute: "Colgate University"
 bibliography: bib.bib  # Name of bib file in the same folder 
 bibliographystyle: apa                   # Bibliography style
 format: 
-  revealjs:
-    theme: [simple, revealstyle.scss]
-    embed-resources: true
-    slide-number: true
-    menu: true # Adds a table of contents icon
-    footer: "MATH 354" # A small footer on every slide
   beamer:
     theme: "Moloch"
     header-includes: |
@@ -42,6 +36,12 @@ format:
         \end{tikzpicture}
       }
     mathspec: true
+  revealjs:
+    theme: [simple, revealstyle.scss]
+    embed-resources: true
+    slide-number: true
+    menu: true # Adds a table of contents icon
+    footer: "CLASSCODE" # A small footer on every slide
 execute:
   warning: false
   message: false
@@ -112,6 +112,23 @@ dat <- tibble(x = rnorm(100)) |>
 ggplot(data=dat) + 
   geom_point(aes(x=x, y=y)) +
   theme_bw()
+```
+
+## Tables
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary statistics of simulated variables."
+summary_tbl <- dat |>
+  pivot_longer(cols = everything(), names_to = "Variable", values_to = "Value") |>
+  group_by(Variable) |>
+  summarize(
+    N = n(),
+    Mean = round(mean(Value), 3),
+    SD = round(sd(Value), 3),
+    Median = round(median(Value), 3),
+    IQR = round(IQR(Value), 3)
+  )
+knitr::kable(summary_tbl, booktabs = TRUE)
 ```
 
 ## Tables and Figures
